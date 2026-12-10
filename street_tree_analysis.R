@@ -1,42 +1,5 @@
-library(sf)
-library(openxlsx)
-library(tidyverse)
-library(data.table)
-library(nycflights13)
-library(stringr)
-library(dplyr)
-library(tidyr)
-library(MatchIt)
-library(cobalt)
-library(geosphere)
-library(units)
-library(lfe)
-library(Matrix)
-library(car)
-library(MASS)
-library(fixest)
-library(broom)
-library(spdep)
-library(tmap)
-library(ggplot2)
-library(psych)
-library(corrplot)
-library(reshape2)
-library(pscl)
-library(ngspatial)
-library(CARBayes)
-library(spatialreg)
-library(ggeffects)
-library(patchwork)
-library(ggtext)
-library(grid)
-library(cowplot)
-library(gridExtra)
-library(e1071)
-library(tidycensus)
-library(splines)
-library(lme4)
-library(broom.mixed)
+
+dir.create("figures", showWarnings = FALSE)
 
 #Regression----------------------------------------------------------------------
 
@@ -1610,7 +1573,7 @@ bar_finish <- treatment %>%
     panel.background = element_rect(fill = "white")
   )
 
-ggsave("E:/did_process/revise/figures/bar_finish.png",plot = bar_finish,width = 5,height = 4,dpi = 300)
+ggsave("temp/bar_finish.png",plot = bar_finish,width = 5,height = 4,dpi = 300)
 
 #Stewardship grouping coefficient Images-----------------------------------------
 #tertile-------------------------------------------------------------------------
@@ -1864,7 +1827,7 @@ p_steward2 <- ggplot(coef_steward2, aes(x = term, y = estimate, color = crime_ty
   )
 
 
-ggsave("E:/did_process/figures/p_steward2.png",plot = p_steward2, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_steward2.png",plot = p_steward2, width = 9, height = 7, dpi = 300)
 
 #quartile------------------------------------------------------------------------
 
@@ -1953,7 +1916,7 @@ p_steward3 <- ggplot(coef_steward3, aes(x = term, y = estimate, color = crime_ty
   )
 
 
-ggsave("E:/did_process/figures/p_steward3.png",plot = p_steward3, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_steward3.png",plot = p_steward3, width = 9, height = 7, dpi = 300)
 
 #Intensity grouping coefficient Images-------------------------------------------
 #tertile-------------------------------------------------------------------------
@@ -2205,7 +2168,7 @@ p_intensity2 <- ggplot(coef_intensity2, aes(x = term, y = estimate, color = crim
     # legend.title = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_intensity2.png",plot = p_intensity2, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_intensity2.png",plot = p_intensity2, width = 9, height = 7, dpi = 300)
 
 #quartile------------------------------------------------------------------------
 coef_intensity3 <- rbind(
@@ -2292,7 +2255,7 @@ p_intensity3 <- ggplot(coef_intensity3, aes(x = term, y = estimate, color = crim
     # legend.title = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_intensity3.png",plot = p_intensity3, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_intensity3.png",plot = p_intensity3, width = 9, height = 7, dpi = 300)
 
 #Baseline tree measure coefficient Images----------------------------------------
 #nb_hscar------------------------------------------------------------------------
@@ -2566,7 +2529,7 @@ p_tree_scar <- ggplot(coef_tree_scar, aes(x = model, y = estimate, color = crime
     legend.text = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_tree_scar.png",plot = p_tree_scar, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_tree_scar.png",plot = p_tree_scar, width = 9, height = 7, dpi = 300)
 
 
 
@@ -2837,7 +2800,7 @@ p_income <- ggplot(coef_income, aes(x = model, y = estimate, color = crime_type)
     # legend.title = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_income.png",plot = p_income, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_income.png",plot = p_income, width = 9, height = 7, dpi = 300)
 
 
 #Racial grouping coefficient Images----------------------------------------------
@@ -3179,7 +3142,7 @@ p_race <- ggplot(coef_race, aes(x = model, y = estimate, color = crime_type)) +
     # legend.title = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_race.png",plot = p_race, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_race.png",plot = p_race, width = 9, height = 7, dpi = 300)
 
 
 #Crime grouping coefficient Images-----------------------------------------------
@@ -3457,7 +3420,7 @@ p_crime <- ggplot(coef_crime, aes(x = model, y = estimate, color = crime_type)) 
     # legend.title = element_text(size = 16)
   )
 
-ggsave("E:/did_process/figures/p_crime.png",plot = p_crime, width = 9, height = 7, dpi = 300)
+ggsave("figures/p_crime.png",plot = p_crime, width = 9, height = 7, dpi = 300)
 
 
 
@@ -3673,7 +3636,7 @@ p_facet <- ggplot(coef_all, aes(x = subgroup, y = estimate, color = crime_type))
 
 p_facet
 
-ggsave("E:/did_process/revise/figures/p_facet.png",plot = p_facet, width = 10, height = 10, dpi = 600)
+ggsave("figures/p_facet.png",plot = p_facet, width = 10, height = 10, dpi = 600)
 
 
 #intensity+steward: Combining 2 Images-------------------------------------------
@@ -3817,4 +3780,4 @@ p_combine <- ggplot(coef_is, aes(x = subgroup, y = estimate, color = crime_type)
               
 p_combine
 
-ggsave("E:/did_process/revise/figures/p_combine.png",plot = p_combine, width = 10, height = 4, dpi = 300)
+ggsave("figures/p_combine.png",plot = p_combine, width = 10, height = 4, dpi = 300)
